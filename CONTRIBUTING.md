@@ -6,8 +6,10 @@ Thank you for your interest in Bloodoc. The project is in its initial research a
 
 1. Check the [existing issues](https://github.com/Finelai/bloodoc/issues) and pull requests for related work.
 2. For a bug, provide steps to reproduce and the expected and actual results. For an idea or a substantial change, open an issue to discuss the scope before starting implementation.
-3. Fork the repository, create a branch for your change, and open a pull request against `main`. Explain the change and how you verified it.
+3. Fork the repository, create a branch from `develop` for your change, and open a pull request against `develop`. Explain the change and how you verified it.
 4. Respond to review feedback and keep the pull request focused on one change where practical.
+
+All changes go through `develop`. Maintainers promote changes to `main` using a pull request from `develop` to `main`.
 
 Documentation and research contributions are welcome, as well as code. Build and test instructions will be added when a toolchain and workflow have been verified. Until then, describe any checks you performed and their limitations in the pull request.
 
@@ -43,8 +45,8 @@ in the description, separating segments with single hyphens or dots.
 For example: `feat/add-converter`, `fix/invalid-input`, or `release/v1.2.0`.
 
 The names `main`, `master`, and `develop` also pass the branch-name check.
-The hook blocks direct pushes to remote `main`, including its deletion; use a
-pull request instead.
+The hook blocks direct pushes to remote `main` and `develop`, including their
+deletion; use a pull request instead.
 
 ## Third-party material
 
