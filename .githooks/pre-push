@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+while read -r local_ref local_oid remote_ref remote_oid; do
+  case "$remote_ref" in
+    refs/heads/main)
+      printf '%s\n' 'Direct pushes to main are not allowed; use a pull request.' >&2
+      exit 1
+      ;;
+    refs/heads/*)
+      # Branch deletion has no source branch to validate.
+      if [ "$local_ref" != '(delete)' ]; then
+        branch=${remote_ref#refs/heads/}
+        if ! printf '%s\n' "$branch" | LC_ALL=C grep -Eq '^(main|master|develop|(feature|feat|bugfix|fix|hotfix|release|chore)/[a-z0-9]+([.-][a-z0-9]+)*)$'; then
+          printf 'Invalid branch name: %s. Check the rules in CONTRIBUTING.md.\n' "$branch" >&2
+          exit 1
+        fi
+      fi
+      ;;
+  esac
+done
